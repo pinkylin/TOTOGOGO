@@ -61,7 +61,7 @@ $("day").innerHTML=`<div class="dayhead"><div class="vt">第${cur+1}日</div><di
 its.map(it=>`<div class="item" data-id="${it.id}"><input class="t" value="${esc(it.time_label)}" oninput="saveItem(${it.id})"><textarea rows="1" oninput="saveItem(${it.id})">${esc(it.note)}</textarea><input class="c" type="number" value="${it.cost}" oninput="saveItem(${it.id})"><button class="x" onclick="del(${it.id})">×</button><div class="by">${it.updated_by?"最後修改："+esc(it.updated_by):""}</div></div>`).join("")+
 `<button class="btn" onclick="add()">＋ 新增行程</button><div class="cmt"><b>備註／留言</b><textarea rows="2" id="dc" oninput="saveDay()">${esc(m.comment)}</textarea></div><div class="sum"><span>本日花費（每人）</span><span id="dtot"></span></div>`;
 $("budget").value=S.budget;sum();$("who").textContent="目前登入："+S.me.name+"（"+(S.me.role==="admin"?"管理員":"編輯者")+"）";
-$("admin").hidden=S.me.role!=="admin";if(S.me.role==="admin")$("members").innerHTML=S.members.map(x=>`<div class="mem"><span>${esc(x.name)}（${x.role}）</span>${x.line_user_id===S.me.line_user_id?"":`<button class="btn" onclick="role('${x.line_user_id}','${x.role==="pending"?"editor":"pending"}')">${x.role==="pending"?"核准":"停用"}</button>`}</div>`).join("")}
+$("admin").hidden=S.me.role!=="admin";if(S.me.role==="admin")$("members").innerHTML=S.members.map(x=>`<div class="mem"><span>${esc(x.name)}（${x.role}）</span>${x.line_user_id===S.me.line_user_id?"":`<button class="btn" onclick="setRole('${x.line_user_id}','${x.role==="pending"?"editor":"pending"}')">${x.role==="pending"?"核准":"停用"}</button>`}</div>`).join("")}
 function sum(){const t=S.items.reduce((a,b)=>a+(+b.cost||0),0);$("total").textContent="合計 NT$ "+t.toLocaleString();
 $("fill").style.width=Math.min(100,S.budget?t/S.budget*100:0)+"%";$("remain").textContent=S.budget?(t<=S.budget?"剩餘 NT$ "+(S.budget-t).toLocaleString():"超支 NT$ "+(t-S.budget).toLocaleString()):"";
 const e=$("dtot");if(e)e.textContent="NT$ "+dayItems(cur).reduce((a,b)=>a+(+b.cost||0),0).toLocaleString()}
@@ -72,8 +72,8 @@ debounce("i"+id,()=>api("/api/act",{action:"update_item",id,time_label:t,note:n,
 function saveDay(){const title=$("dt").value,comment=$("dc").value;let m=S.meta.find(x=>x.day===cur);if(!m){m={day:cur};S.meta.push(m)}Object.assign(m,{title,comment});
 debounce("d"+cur,()=>api("/api/act",{action:"update_day",day:cur,title,comment}))}
 $("budget").oninput=e=>{S.budget=+e.target.value||0;sum();debounce("b",()=>api("/api/act",{action:"set_budget",value:S.budget}))};
-async function add(){await api("/api/act",{action:"add_item",day:cur});await load()}
-async function del(id){if(confirm("刪除這筆行程？")){await api("/api/act",{action:"delete_item",id});await load()}}
-async function role(id,r){await api("/api/act",{action:"set_role",line_user_id:id,role:r});await load()}
+async function add(){try{await api("/api/act",{action:"add_item",day:cur});await load()}catch(e){alert("新增失敗："+e.message)}}
+async function del(id){if(confirm("刪除這筆行程？")){try{await api("/api/act",{action:"delete_item",id});await load()}catch(e){alert("刪除失敗："+e.message)}}}
+async function setRole(id,r){try{await api("/api/act",{action:"set_role",line_user_id:id,role:r});await load()}catch(e){alert("核准失敗："+e.message)}}
 init();
 </script></body></html>
