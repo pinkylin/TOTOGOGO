@@ -12,15 +12,15 @@ header{padding:22px 16px 12px;text-align:center;border-bottom:3px double var(--i
 .sun{width:40px;height:40px;border-radius:50%;background:var(--red);margin:0 auto 6px}
 h1{font-family:'Noto Serif JP',serif;font-size:1.7rem;letter-spacing:.4em;margin:0}
 .sub{color:var(--gray);letter-spacing:.2em;font-size:.75rem;margin-top:4px}
-main{max-width:900px;margin:0 auto;padding:12px 12px 70px}
+main{max-width:900px;margin:0 auto;padding:12px 12px 90px}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;position:sticky;top:0;background:var(--paper);z-index:5}
 .tab{flex:0 0 auto;border:1px solid var(--ink);background:transparent;padding:6px 10px;cursor:pointer;font:inherit;min-width:58px}
 .tab small{display:block;color:var(--gray);font-size:.68rem}.tab.on{background:var(--ink);color:#fff}.tab.on small{color:#ddd}
 .card{background:var(--card);border:1px solid var(--ink);margin-top:14px;padding:14px;box-shadow:5px 5px 0 var(--red)}
 .dayhead{display:flex;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .vt{writing-mode:vertical-rl;font-family:'Noto Serif JP',serif;font-size:1.3rem;color:var(--red);letter-spacing:.2em;border-right:2px solid var(--red);padding-right:8px}
-input,textarea{font:inherit;color:inherit;border:none;border-bottom:1px dashed var(--line);background:transparent;width:100%;padding:4px;resize:vertical}
-input:focus,textarea:focus{outline:none;border-bottom:1px solid var(--red);background:#fff7f0}
+input,textarea,select{font:inherit;color:inherit;border:none;border-bottom:1px dashed var(--line);background:transparent;width:100%;padding:4px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-bottom:1px solid var(--red);background:#fff7f0}
 .dtitle{font-family:'Noto Serif JP',serif;font-size:1.3rem;font-weight:700}
 .item{display:grid;grid-template-columns:64px 1fr 72px 28px 28px;gap:4px;padding:8px 0;border-bottom:1px dotted var(--line);align-items:start}
 .item .t{color:var(--red);font-weight:700}.item .c{text-align:right}
@@ -32,44 +32,65 @@ button.x,button.m{border:none;background:none;color:var(--gray);cursor:pointer;f
 .cmt{margin-top:12px;background:#faf5ea;padding:8px}.note{color:var(--gray);font-size:.8rem;margin-top:8px}
 .mem{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dotted var(--line)}
 #msg{text-align:center;padding:40px 16px;line-height:1.9}
-#save{position:fixed;right:10px;bottom:10px;background:var(--ink);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20}
+#save{position:fixed;right:10px;bottom:64px;background:var(--ink);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20}
 #save.on{opacity:.9}
-#toast{position:fixed;left:50%;bottom:48px;transform:translateX(-50%);background:var(--red);color:#fff;padding:8px 14px;border-radius:6px;font-size:.85rem;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--red);color:#fff;padding:8px 14px;border-radius:6px;font-size:.85rem;max-width:90%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.on{opacity:1}
 .sk{height:16px;background:linear-gradient(90deg,#eee6d6,#f7f2e7,#eee6d6);margin:12px auto;max-width:420px;border-radius:3px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--ink);z-index:15}
+nav button{flex:1;border:none;background:none;padding:10px 0;font:inherit;cursor:pointer;color:var(--gray)}
+nav button.on{color:var(--red);font-weight:700;box-shadow:inset 0 3px 0 var(--red)}
+.row{display:grid;grid-template-columns:90px 1fr 28px;gap:4px;padding:8px 0;border-bottom:1px dotted var(--line);align-items:start}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ck{display:grid;grid-template-columns:26px 1fr 28px;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dotted var(--line)}
+.ck input[type=checkbox]{width:20px;height:20px}
+.ck.done input[type=text]{text-decoration:line-through;color:var(--gray)}
+.gh{margin-top:10px;font-family:'Noto Serif JP',serif;color:var(--red)}
+.ex{display:grid;grid-template-columns:1fr 84px 82px 28px;gap:4px;padding:6px 0;border-bottom:1px dotted var(--line)}
+h3{font-family:'Noto Serif JP',serif;margin:0 0 6px}
+ul.info{padding-left:18px;margin:6px 0;line-height:1.8}
 </style></head><body>
-<header><div class="sun"></div><h1>東京　旅程</h1><div class="sub">TOKYO · 2027.02.17 — 02.27</div></header>
+<header><div class="sun"></div><h1>東京　旅程</h1><div class="sub" id="hsub">TOKYO · 2027.02.17 — 02.27</div></header>
 <main><div id="msg"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div id="app" hidden>
-<div class="tabs" id="tabs"></div><div class="card" id="day"></div>
+<section id="v-trip"><div class="tabs" id="tabs"></div><div class="card" id="day"></div>
 <div class="card"><div class="sum"><span>每人玩樂預算 NT$ <input id="budget" type="number" style="width:100px"></span><span id="total"></span></div>
 <div class="bar"><i id="fill"></i></div><div class="note" id="remain"></div></div>
-<div class="card" id="admin" hidden><b>成員管理</b><div id="members"></div></div>
+<div class="card" id="admin" hidden><b>成員管理</b><div id="members"></div></div></section>
+<section id="v-book" hidden></section><section id="v-check" hidden></section><section id="v-money" hidden></section><section id="v-info" hidden></section>
 <div class="note" id="who"></div></div></main>
-<div id="save"></div><div id="toast"></div>
+<nav id="nav" hidden></nav><div id="save"></div><div id="toast"></div>
 <script>
-const LIFF_ID="2013466032-ldIrHjm0";let S=null,cur=0,tok="",timers={},pending=0,tt;
+const LIFF_ID="2013466032-ldIrHjm0";let S=null,cur=0,view="trip",tok="",timers={},pending=0,tt;
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+const VIEWS=[["trip","🗓 行程"],["book","🎫 預訂"],["check","✅ 清單"],["money","💴 記帳"],["info","ℹ️ 資訊"]];
+const TYPES=["✈️ 航班","🏨 住宿","🎫 票券","🚆 交通","📌 其他"];
 function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3500)}
 function saving(on,txt){const e=$("save");e.textContent=txt||"";e.classList.toggle("on",on)}
 async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
 function todayIdx(){const d=Math.floor((Date.now()-new Date("2027-02-17T00:00:00+09:00"))/864e5);return d>=0&&d<11?d:0}
+function countdown(){const d=Math.ceil((new Date("2027-02-17T00:00:00+08:00")-Date.now())/864e5);$("hsub").textContent="TOKYO · 2027.02.17 — 02.27"+(d>0?"  ·  距出發還有 "+d+" 天":"")}
 async function init(){try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return}
 tok=liff.getAccessToken();cur=todayIdx();await load();setInterval(poll,6000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()})}catch(e){$("msg").textContent="載入失敗："+e.message}}
 async function load(){S=await api("/api/state");
-if(S.pending){$("app").hidden=true;$("msg").hidden=false;$("msg").innerHTML=`你好，${esc(S.me.name)}！<br>已送出加入申請，核准後此頁會自動進入。`;return}
-$("msg").hidden=true;$("app").hidden=false;render()}
-function busy(){const a=document.activeElement;return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")}
+if(S.pending){$("app").hidden=true;$("nav").hidden=true;$("msg").hidden=false;$("msg").innerHTML=`你好，${esc(S.me.name)}！<br>已送出加入申請，核准後此頁會自動進入。`;return}
+$("msg").hidden=true;$("app").hidden=false;$("nav").hidden=false;countdown();render()}
+function busy(){const a=document.activeElement;return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA"||a.tagName==="SELECT")}
 async function poll(){if(document.hidden)return;if($("app").hidden){try{await load()}catch(e){}return}
 if(busy()||pending||Object.keys(timers).length)return;try{const n=await api("/api/state");if(pending||Object.keys(timers).length||busy())return;S=n;if(!S.pending)render()}catch(e){}}
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){$("nav").innerHTML=VIEWS.map(v=>`<button class="${v[0]==view?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join("");
+VIEWS.forEach(v=>$("v-"+v[0]).hidden=v[0]!==view);
+$("who").textContent="目前登入："+S.me.name+"（"+(S.me.role==="admin"?"管理員":"編輯者")+"）";
+({trip:renderTrip,book:renderBook,check:renderCheck,money:renderMoney,info:renderInfo})[view]()}
 const dayItems=d=>S.items.filter(i=>i.day===d);
 const meta=d=>S.meta.find(m=>m.day===d)||{title:"",comment:""};
-function render(){$("tabs").innerHTML=S.days.map((x,i)=>`<button class="tab ${i==cur?'on':''}" onclick="cur=${i};render()">${x.d}<small>${x.w}</small></button>`).join("");
+function renderTrip(){$("tabs").innerHTML=S.days.map((x,i)=>`<button class="tab ${i==cur?'on':''}" onclick="cur=${i};render()">${x.d}<small>${x.w}</small></button>`).join("");
 const m=meta(cur),its=dayItems(cur);
 $("day").innerHTML=`<div class="dayhead"><div class="vt">第${cur+1}日</div><div style="flex:1"><input class="dtitle" id="dt" value="${esc(m.title)}" oninput="saveDay()"><div style="color:#8a857b">${S.days[cur].d}（${S.days[cur].w}）</div></div></div>`+
 its.map(it=>`<div class="item" data-id="${it.id}"><input class="t" value="${esc(it.time_label)}" oninput="saveItem(${it.id})"><textarea rows="1" oninput="saveItem(${it.id})">${esc(it.note)}</textarea><input class="c" type="number" inputmode="numeric" value="${it.cost}" oninput="saveItem(${it.id})"><button class="m" title="地圖" onclick="openMap(${it.id})">📍</button><button class="x" onclick="del(${it.id})">×</button><div class="by">${it.updated_by?"最後修改："+esc(it.updated_by):""}</div></div>`).join("")+
 `<button class="btn" onclick="add()">＋ 新增行程</button><div class="cmt"><b>備註／留言</b><textarea rows="2" id="dc" oninput="saveDay()">${esc(m.comment)}</textarea></div><div class="sum"><span>本日花費（每人）</span><span id="dtot"></span></div>`;
-$("budget").value=S.budget;sum();$("who").textContent="目前登入："+S.me.name+"（"+(S.me.role==="admin"?"管理員":"編輯者")+"）";
+$("budget").value=S.budget;sum();
 $("admin").hidden=S.me.role!=="admin";if(S.me.role==="admin")$("members").innerHTML=S.members.map(x=>`<div class="mem"><span>${esc(x.name)}（${x.role}）</span>${x.line_user_id===S.me.line_user_id?"":`<button class="btn" onclick="setRole('${x.line_user_id}','${x.role==="pending"?"editor":"pending"}')">${x.role==="pending"?"核准":"停用"}</button>`}</div>`).join("")}
 function sum(){const t=S.items.reduce((a,b)=>a+(+b.cost||0),0);$("total").textContent="合計 NT$ "+t.toLocaleString();
 $("fill").style.width=Math.min(100,S.budget?t/S.budget*100:0)+"%";$("remain").textContent=S.budget?(t<=S.budget?"剩餘 NT$ "+(S.budget-t).toLocaleString():"超支 NT$ "+(t-S.budget).toLocaleString()):"";
@@ -85,5 +106,32 @@ function openMap(id){const it=S.items.find(x=>x.id===id);const u="https://www.go
 async function add(){pending++;try{const r=await api("/api/act",{action:"add_item",day:cur});S.items.push(r.item);render();const rows=document.querySelectorAll(".item");const last=rows[rows.length-1];if(last)last.children[1].focus()}catch(e){toast("新增失敗："+e.message)}finally{pending--}}
 async function del(id){if(!confirm("刪除這筆行程？"))return;const bak=S.items;S.items=S.items.filter(x=>x.id!==id);render();pending++;try{await api("/api/act",{action:"delete_item",id})}catch(e){S.items=bak;render();toast("刪除失敗："+e.message)}finally{pending--}}
 async function setRole(id,r){const m=S.members.find(x=>x.line_user_id===id),old=m.role;m.role=r;render();pending++;try{await api("/api/act",{action:"set_role",line_user_id:id,role:r})}catch(e){m.role=old;render();toast("核准失敗："+e.message)}finally{pending--}}
+async function kvAdd(key,item){pending++;try{const r=await api("/api/act",{action:"kv",key,op:"add",item});S.kv[key]=r.list;render()}catch(e){toast("新增失敗："+e.message)}finally{pending--}}
+function kvPatch(key,id,field,value){const it=S.kv[key].find(x=>x.id===id);if(!it)return;it[field]=value;if(key==="expenses")moneySummary();if(key==="checklist")checkProgress();
+debounce("k"+key+id+field,()=>api("/api/act",{action:"kv",key,op:"patch",id,fields:{[field]:value}}))}
+async function kvDel(key,id){const bak=S.kv[key];S.kv[key]=bak.filter(x=>x.id!==id);render();pending++;try{await api("/api/act",{action:"kv",key,op:"del",id})}catch(e){S.kv[key]=bak;render();toast("刪除失敗："+e.message)}finally{pending--}}
+function renderBook(){const L=S.kv.bookings;$("v-book").innerHTML=`<div class="card"><h3>預訂與票券</h3><div class="note">航班、住宿、門票的時間與訂位代碼都記在這裡，三個人都查得到。</div>`+
+L.map(b=>`<div class="row" style="grid-template-columns:1fr 28px"><div><div class="row2"><select onchange="kvPatch('bookings','${b.id}','type',this.value)">${TYPES.map(t=>`<option ${t===b.type?"selected":""}>${t}</option>`).join("")}</select><input placeholder="時間（例：2/17 14:30）" value="${esc(b.when)}" oninput="kvPatch('bookings','${b.id}','when',this.value)"></div><input placeholder="名稱（例：華航 CI100）" value="${esc(b.title)}" oninput="kvPatch('bookings','${b.id}','title',this.value)"><input placeholder="訂位代碼／確認號" value="${esc(b.code)}" oninput="kvPatch('bookings','${b.id}','code',this.value)"><textarea rows="1" placeholder="備註（地址、入住時間…）" oninput="kvPatch('bookings','${b.id}','note',this.value)">${esc(b.note)}</textarea></div><button class="x" onclick="kvDel('bookings','${b.id}')">×</button></div>`).join("")+
+`<button class="btn" onclick="kvAdd('bookings',{type:'${TYPES[0]}'})">＋ 新增預訂</button></div>`}
+function checkProgress(){const L=S.kv.checklist,d=L.filter(x=>x.done).length,e=$("ckp");if(e)e.textContent=d+" / "+L.length+" 已完成";document.querySelectorAll(".ck").forEach(r=>{const x=L.find(y=>y.id===r.dataset.id);if(x)r.classList.toggle("done",!!x.done)})}
+function renderCheck(){const L=S.kv.checklist,groups=[...new Set(L.map(x=>x.group||"其他"))];
+$("v-check").innerHTML=`<div class="card"><h3>行前清單 <span id="ckp" style="font-size:.85rem;color:var(--gray)"></span></h3>`+
+groups.map(g=>`<div class="gh">${esc(g)}</div>`+L.filter(x=>(x.group||"其他")===g).map(x=>`<div class="ck ${x.done?"done":""}" data-id="${x.id}"><input type="checkbox" ${x.done?"checked":""} onchange="kvPatch('checklist','${x.id}','done',this.checked)"><input type="text" value="${esc(x.text)}" oninput="kvPatch('checklist','${x.id}','text',this.value)"><button class="x" onclick="kvDel('checklist','${x.id}')">×</button></div>`).join("")).join("")+
+`<div class="row2" style="margin-top:10px"><input id="ngroup" placeholder="分類（例：行李）"><input id="ntext" placeholder="新增項目"></div><button class="btn" onclick="addCheck()">＋ 新增項目</button></div>`;checkProgress()}
+function addCheck(){const t=$("ntext").value.trim();if(!t)return;kvAdd("checklist",{text:t,group:$("ngroup").value.trim()||"其他",done:false})}
+function moneySummary(){const ex=S.kv.expenses,rate=S.kv.rate,ppl=S.people.length?S.people:[S.me.name],tot=ex.reduce((a,b)=>a+(+b.amount||0),0),share=tot/ppl.length;
+const paid={};ppl.forEach(p=>paid[p]=0);ex.forEach(e=>{if(paid[e.payer]!==undefined)paid[e.payer]+=+e.amount||0});
+const bal=ppl.map(p=>({p,v:paid[p]-share}));const cr=bal.filter(x=>x.v>0.5).map(x=>({...x})),db=bal.filter(x=>x.v<-0.5).map(x=>({p:x.p,v:-x.v}));const out=[];
+for(const d of db){for(const c of cr){if(d.v<=0.5)break;const a=Math.min(d.v,c.v);if(a>0.5){out.push(`${esc(d.p)} → ${esc(c.p)}：¥${Math.round(a).toLocaleString()}（約 NT$ ${Math.round(a*rate).toLocaleString()}）`);d.v-=a;c.v-=a}}}
+const e=$("msum");if(e)e.innerHTML=`總花費 ¥${Math.round(tot).toLocaleString()}（約 NT$ ${Math.round(tot*rate).toLocaleString()}），每人平均 ¥${Math.round(share).toLocaleString()}<br>`+(out.length?out.join("<br>"):"目前不用結算")}
+function renderMoney(){const ex=S.kv.expenses;$("v-money").innerHTML=`<div class="card"><h3>記帳與分帳（日幣）</h3><div class="note">誰先墓付就選誰，系統以「全員平均分攜」算出誰要給誰多少。</div>
+<div style="margin-top:8px">匯率 1 日幣 = NT$ <input type="number" step="0.001" style="width:80px" value="${S.kv.rate}" oninput="setRate(this.value)"></div>
+<div class="cmt" id="msum"></div>`+
+ex.map(e=>`<div class="ex"><input placeholder="品項" value="${esc(e.title)}" oninput="kvPatch('expenses','${e.id}','title',this.value)"><input type="number" inputmode="numeric" placeholder="¥" value="${e.amount||""}" oninput="kvPatch('expenses','${e.id}','amount',+this.value||0)"><select onchange="kvPatch('expenses','${e.id}','payer',this.value)">${[...new Set([...S.people,e.payer].filter(Boolean))].map(p=>`<option ${p===e.payer?"selected":""}>${esc(p)}</option>`).join("")}</select><button class="x" onclick="kvDel('expenses','${e.id}')">×</button></div>`).join("")+
+`<button class="btn" onclick="kvAdd('expenses',{title:'',amount:0,payer:S.me.name})">＋ 新增一筆</button></div>`;moneySummary()}
+function setRate(v){const n=+v;if(!(n>0.001&&n<1))return;S.kv.rate=n;moneySummary();debounce("rate",()=>api("/api/act",{action:"set_rate",value:n}))}
+function renderInfo(){$("v-info").innerHTML=`<div class="card"><h3>入境前</h3><ul class="info"><li>出發前先填 Visit Japan Web，把 QR Code 截圖存好；沒填也可以在現場填紙本。</li><li>持台灣護照免簽可停留 90 天。</li></ul></div>
+<div class="card"><h3>退稅新制</h3><ul class="info"><li>2026/11/1 起改為「先付後退」：結帳要先付含稅價，出境時經海關確認商品帶出日本後才退稅。</li><li>商品要在購買日起 90 天內帶出境；記得在託運行李前完成海關確認。</li><li>買伸手牌、藥妝時預留墓付的稅金預算，回程日多留一點機場時間。</li></ul></div>
+<div class="card"><h3>緊急聯絡</h3><ul class="info"><li>警察 110；火警／救護車 119。</li><li>日本電壓 100V，插頭為雙平腳。</li><li>護照、信用卡轉照一份存在手機，三人各存彼此的聯絡方式。</li></ul></div>`}
 init();
 </script></body></html>
