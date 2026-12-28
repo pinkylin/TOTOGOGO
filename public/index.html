@@ -47,12 +47,12 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/&/g,"&amp;")
 async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
 if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||r.status);return r.json()}
 async function init(){try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return}
-tok=liff.getAccessToken();await load();setInterval(poll,6000)}catch(e){$("msg").textContent="載入失敗："+e.message}}
+tok=liff.getAccessToken();await load();setInterval(poll,5000)}catch(e){$("msg").textContent="載入失敗："+e.message}}
 async function load(){S=await api("/api/state");
-if(S.pending){$("app").hidden=true;$("msg").hidden=false;$("msg").innerHTML=`你好，${esc(S.me.name)}！<br>已送出加入申請，請等管理員核准後重新開啟。`;return}
+if(S.pending){$("app").hidden=true;$("msg").hidden=false;$("msg").innerHTML=`你好，${esc(S.me.name)}！<br>已送出加入申請，核准後此頁會自動進入。`;return}
 $("msg").hidden=true;$("app").hidden=false;render()}
 function busy(){const a=document.activeElement;return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")}
-async function poll(){if(busy()||Object.keys(timers).length)return;try{S=await api("/api/state");if(!S.pending)render()}catch(e){}}
+async function poll(){if($("app").hidden){try{await load()}catch(e){}return}if(busy()||Object.keys(timers).length)return;try{S=await api("/api/state");if(!S.pending)render()}catch(e){}}
 const dayItems=d=>S.items.filter(i=>i.day===d);
 const meta=d=>S.meta.find(m=>m.day===d)||{title:"",comment:""};
 function render(){$("tabs").innerHTML=S.days.map((x,i)=>`<button class="tab ${i==cur?'on':''}" onclick="cur=${i};render()">${x.d}<small>${x.w}</small></button>`).join("");
