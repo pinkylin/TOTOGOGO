@@ -3,11 +3,12 @@ const auth = require("../lib/auth");
 const seed = require("../lib/seed");
 module.exports = async (req, res) => {
   try {
+    res.setHeader("Cache-Control", "no-store");
     const me = await auth(req);
     const pool = db();
     if (me.role === "pending") return res.json({ me, pending: true });
-    const n = (await pool.query("SELECT count(*)::int AS n FROM items")).rows[0].n;
-    if (n === 0) {
+    const has = (await pool.query("SELECT EXISTS(SELECT 1 FROM items) AS e")).rows[0].e;
+    if (!has) {
       for (let i = 0; i < seed.days.length; i++) {
         const d = seed.days[i];
         await pool.query("INSERT INTO day_meta(day,title,comment) VALUES($1,$2,$3) ON CONFLICT DO NOTHING", [i, d.title, d.cm || ""]);
@@ -22,8 +23,8 @@ module.exports = async (req, res) => {
       pool.query("SELECT id,day,sort,time_label,note,cost,updated_by,updated_at FROM items ORDER BY day,sort,id"),
       pool.query("SELECT day,title,comment,updated_by FROM day_meta ORDER BY day"),
       pool.query("SELECT value FROM settings WHERE key='budget'"),
-      pool.query("SELECT line_user_id,name,role FROM members ORDER BY created_at")]);
+      me.role === "admin" ? pool.query("SELECT line_user_id,name,role FROM members ORDER BY created_at") : Promise.resolve({ rows: [] })]);
     res.json({ me, items: items.rows, meta: meta.rows, budget: +(st.rows[0]?.value || 17000),
-      members: me.role === "admin" ? members.rows : [], days: seed.days.map(d => ({ d: d.d, w: d.w })) });
+      members: members.rows, days: seed.days.map(d => ({ d: d.d, w: d.w })) });
   } catch (e) { res.status(e.code || 500).json({ error: e.message }); }
 };

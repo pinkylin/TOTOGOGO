@@ -9,8 +9,9 @@ module.exports = async (req, res) => {
     switch (b.action) {
       case "add_item": {
         const day = parseInt(b.day);
-        const r = await pool.query("INSERT INTO items(day,sort,time_label,note,cost,updated_by) VALUES($1,(SELECT COALESCE(MAX(sort),0)+1 FROM items WHERE day=$1),'時間','新行程',0,$2) RETURNING id", [day, me.name]);
-        return res.json({ id: r.rows[0].id });
+        if (!(day >= 0 && day < 30)) return res.status(400).json({ error: "bad day" });
+        const r = await pool.query("INSERT INTO items(day,sort,time_label,note,cost,updated_by) VALUES($1,(SELECT COALESCE(MAX(sort),0)+1 FROM items WHERE day=$1),'時間','新行程',0,$2) RETURNING id,day,sort,time_label,note,cost,updated_by,updated_at", [day, me.name]);
+        return res.json({ item: r.rows[0] });
       }
       case "update_item":
         await pool.query("UPDATE items SET time_label=$2,note=$3,cost=$4,updated_by=$5,updated_at=now() WHERE id=$1",
